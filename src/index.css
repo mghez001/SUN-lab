@@ -1,0 +1,72 @@
+@import "tailwindcss";
+
+/*
+  Palette sourced from the official Stellenbosch University brand
+  manual (Confident Maroon #61223b / Brilliant Gold #caa258, body
+  text in Process Black / Steel Grey). Typeface is Raleway, the
+  public equivalent of "SU Raleway".
+*/
+@theme {
+  --color-maroon-900: #34101d;
+  --color-maroon: #61223b;
+  --color-maroon-dark: #4a1a2d;
+  --color-gold: #caa258;
+  --color-gold-soft: #efe3c9;
+  --color-alert: #dc4405;
+  --color-paper: #fbfaf8;
+  --color-paper-alt: #f6f1e7;
+  --color-ink: #2c2a29;
+  --color-ink-soft: #4d5356;
+  --color-line: #e7e1d6;
+
+  --font-sans: "Raleway", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+}
+
+::selection {
+  background-color: var(--color-gold-soft);
+  color: var(--color-maroon-900);
+}
+
+/* Visible keyboard focus everywhere, in the brand's primary colour */
+:focus-visible {
+  outline: 2px solid var(--color-maroon);
+  outline-offset: 2px;
+}
+
+@keyframes live-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+
+.animate-live-pulse {
+  animation: live-pulse 2.4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
