@@ -5,12 +5,15 @@ import '@google/model-viewer'
 import './index.css'
 import App from './App.jsx'
 import { AuthProvider } from './context/AuthContext.jsx'
+import { RunProvider } from './context/RunContext.jsx'
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
     <BrowserRouter>
       <AuthProvider>
-        <App />
+        <RunProvider>
+          <App />
+        </RunProvider>
       </AuthProvider>
     </BrowserRouter>
   </StrictMode>,

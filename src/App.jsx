@@ -5,6 +5,10 @@ import Login from './pages/Login'
 import Dashboard from './pages/Dashboard'
 import Catalogue from './pages/Catalogue'
 import SpecimenDetail from './pages/SpecimenDetail'
+import NewRun from './pages/NewRun'
+import Results from './pages/Results'
+import ResultDetail from './pages/ResultDetail'
+import MyRuns from './pages/MyRuns'
 
 function IndexRoute() {
   const { isAuthenticated } = useAuth()
@@ -36,6 +40,38 @@ export default function App() {
         element={
           <ProtectedRoute>
             <SpecimenDetail />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/nouvel-essai"
+        element={
+          <ProtectedRoute>
+            <NewRun />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/resultats"
+        element={
+          <ProtectedRoute>
+            <Results />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/resultats/:runId"
+        element={
+          <ProtectedRoute>
+            <ResultDetail />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/mes-essais"
+        element={
+          <ProtectedRoute>
+            <MyRuns />
           </ProtectedRoute>
         }
       />

@@ -5,9 +5,12 @@
  * actually know about a specimen, the detail page skips anything
  * left empty rather than showing placeholder dashes.
  *
- * `model` and `photos` are paths into /public, so they work exactly
- * like this once a backend exists — only the fetch source changes.
- * Drop the files in public/specimens/<id>/ using those exact names.
+ * `model`, `photos` and `step` are paths into /public, so they work
+ * exactly like this once a backend exists — only the fetch source
+ * changes. Drop the files in public/specimens/<id>/ using those exact
+ * names. `step` is the original CAD geometry, offered as a download on
+ * the specimen page — optional, the download link just won't show up
+ * if the file isn't there yet.
  */
 export const SPECIMENS = [
   {
@@ -23,6 +26,7 @@ export const SPECIMENS = [
       { label: 'Épaisseur', value: 2, unit: 'mm' },
     ],
     model: '/specimens/dog-bone/model.glb',
+    step: '/specimens/dog-bone/geometry.step',
     photos: ['/specimens/dog-bone/render-01.png'],
   },
   {
@@ -38,6 +42,7 @@ export const SPECIMENS = [
       { label: 'Épaisseur', value: 2, unit: 'mm' },
     ],
     model: '/specimens/bespoke-o1/model.glb',
+    step: '/specimens/bespoke-o1/geometry.step',
     photos: ['/specimens/bespoke-o1/render-01.png'],
   },
   {
@@ -53,6 +58,7 @@ export const SPECIMENS = [
       { label: 'Épaisseur', value: 2, unit: 'mm' },
     ],
     model: '/specimens/bespoke-o5/model.glb',
+    step: '/specimens/bespoke-o5/geometry.step',
     photos: ['/specimens/bespoke-o5/render-01.png'],
   },
   {
@@ -68,6 +74,7 @@ export const SPECIMENS = [
       { label: 'Épaisseur', value: 2, unit: 'mm' },
     ],
     model: '/specimens/bespoke-o14/model.glb',
+    step: '/specimens/bespoke-o14/geometry.step',
     photos: ['/specimens/bespoke-o14/render-01.png'],
   },
   {
@@ -83,6 +90,7 @@ export const SPECIMENS = [
       { label: 'Épaisseur', value: 2, unit: 'mm' },
     ],
     model: '/specimens/bespoke-o15/model.glb',
+    step: '/specimens/bespoke-o15/geometry.step',
     photos: ['/specimens/bespoke-o15/render-01.png'],
   },
   {
@@ -98,6 +106,7 @@ export const SPECIMENS = [
       { label: 'Épaisseur', value: 2, unit: 'mm' },
     ],
     model: '/specimens/bespoke-o18/model.glb',
+    step: '/specimens/bespoke-o18/geometry.step',
     photos: ['/specimens/bespoke-o18/render-01.png'],
   },
   {
@@ -113,6 +122,7 @@ export const SPECIMENS = [
       { label: 'Épaisseur', value: 2, unit: 'mm' },
     ],
     model: '/specimens/s-shape/model.glb',
+    step: '/specimens/s-shape/geometry.step',
     photos: ['/specimens/s-shape/render-01.png'],
   },
 ]

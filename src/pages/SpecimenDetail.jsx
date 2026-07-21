@@ -1,6 +1,5 @@
 import { Link, Navigate, useParams } from 'react-router-dom'
 import AppShell from '../components/AppShell'
-import SimulatedRunPanel from '../components/SimulatedRunPanel'
 import { getSpecimen, STATUS_LABELS } from '../data/specimens'
 
 export default function SpecimenDetail() {
@@ -81,10 +80,27 @@ export default function SpecimenDetail() {
               </div>
             ))}
           </dl>
+
+          {specimen.step && (
+            <a
+              href={specimen.step}
+              download
+              className="mt-4 flex items-center justify-center gap-2 rounded-lg border border-line bg-white px-4 py-2.5 text-sm font-medium text-ink-soft transition-colors hover:border-maroon hover:text-maroon"
+            >
+              Télécharger la géométrie (STEP)
+              <span aria-hidden="true">↓</span>
+            </a>
+          )}
+
+          <Link
+            to={`/nouvel-essai?specimen=${specimen.id}`}
+            className="mt-3 flex items-center justify-center gap-2 rounded-lg bg-maroon px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-maroon-dark"
+          >
+            Lancer un essai avec cette pièce
+            <span aria-hidden="true">→</span>
+          </Link>
         </div>
       </div>
-
-      <SimulatedRunPanel specimenId={specimen.id} />
     </AppShell>
   )
 }

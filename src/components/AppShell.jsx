@@ -1,15 +1,30 @@
+import { AlertCircle, CheckCircle2, Clock3 } from 'lucide-react'
 import { NavLink } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
+import { useRuns } from '../context/RunContext'
 
 const NAV_ITEMS = [
   { label: 'Vue d’ensemble', to: '/dashboard', enabled: true },
-  { label: 'Nouvel essai', to: '/nouvel-essai', enabled: false },
-  { label: 'Mes essais', to: '/mes-essais', enabled: false },
+  { label: 'Nouvel essai', to: '/nouvel-essai', enabled: true },
+  { label: 'Mes essais', to: '/mes-essais', enabled: true },
   { label: 'Catalogue d’éprouvettes', to: '/catalogue', enabled: true },
-  { label: 'Résultats', to: '/resultats', enabled: false },
+  { label: 'Résultats', to: '/resultats', enabled: true, indicator: true },
 ]
 
-function NavItem({ item }) {
+function RunIndicatorIcon({ state }) {
+  if (state === 'running') {
+    return <Clock3 className="h-3.5 w-3.5 text-gold" aria-label="Essai en cours" />
+  }
+  if (state === 'done') {
+    return <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600" aria-label="Dernier essai terminé" />
+  }
+  if (state === 'error') {
+    return <AlertCircle className="h-3.5 w-3.5 text-alert" aria-label="Dernier essai en erreur" />
+  }
+  return null
+}
+
+function NavItem({ item, indicatorState }) {
   if (!item.enabled) {
     return (
       <div className="mx-3 flex cursor-not-allowed items-center justify-between rounded-lg px-3 py-2.5 text-sm text-ink-soft/40">
@@ -25,20 +40,28 @@ function NavItem({ item }) {
     <NavLink
       to={item.to}
       className={({ isActive }) =>
-        `mx-3 flex items-center rounded-lg border-l-2 px-3 py-2.5 text-sm transition-colors ${
+        `mx-3 flex items-center justify-between rounded-lg border-l-2 px-3 py-2.5 text-sm transition-colors ${
           isActive
             ? 'border-maroon bg-white font-medium text-maroon shadow-sm'
             : 'border-transparent text-ink-soft hover:text-ink'
         }`
       }
     >
-      {item.label}
+      <span>{item.label}</span>
+      {item.indicator && <RunIndicatorIcon state={indicatorState} />}
     </NavLink>
   )
 }
 
 export default function AppShell({ title, statusLabel = 'Banc de traction · en veille', children }) {
   const { operator, signOut } = useAuth()
+  const { activeRun, history } = useRuns()
+
+  // 'running' tant que le banc est occupé, sinon le statut du dernier
+  // essai connu (terminé ou en erreur) — activeRun couvre le cas "je
+  // viens de lancer", history couvre "je reviens plus tard".
+  const indicatorState =
+    activeRun?.status === 'running' ? 'running' : (activeRun ?? history[0])?.status ?? null
 
   return (
     <div className="flex min-h-screen bg-paper">
@@ -56,7 +79,7 @@ export default function AppShell({ title, statusLabel = 'Banc de traction · en 
 
         <nav className="flex-1 space-y-1 py-2">
           {NAV_ITEMS.map((item) => (
-            <NavItem key={item.label} item={item} />
+            <NavItem key={item.label} item={item} indicatorState={indicatorState} />
           ))}
         </nav>
 
